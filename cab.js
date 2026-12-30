@@ -10,7 +10,7 @@
     state = next; cab.dataset.state = next;
     start.hidden = next === 'drive'; leave.hidden = next !== 'load'; btn.hidden = next === 'load';
     document.documentElement.classList.toggle('driving', next !== 'idle' && phone());
-    if (next === 'idle') { btn.textContent = 'Drive the ' + the(); size.textContent = frame ? '' : '24 MB download'; }
+    if (next === 'idle') { btn.textContent = 'Drive the ' + the(); size.textContent = frame ? '' : '25 MB download'; }
   }
   function pick(to) {
     id = to; const v = V[id];
