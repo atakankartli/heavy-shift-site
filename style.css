@@ -1,0 +1,57 @@
+@font-face{font-family:BC;src:url(barlow_condensed_700.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:B;src:url(barlow_500.woff2);font-weight:500;font-display:swap}
+:root{--steel:#111720;--gold:#F2B52D;--ink:#eef1f4;--soft:#b9c3cf;--line:rgba(255,255,255,.09);--plate:min(48vw,78svh);--load:calc(var(--plate)*.5593)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--steel);color:var(--ink);font:500 clamp(17px,1.25vw,20px)/1.55 B,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+h2{font:700 clamp(44px,6.4vw,104px)/.94 BC,sans-serif;text-wrap:balance}
+img{display:block;max-width:100%}
+a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+
+/* The load hangs in the page: behind the machines (.front), in front of everything they stand on. */
+#rig{position:fixed;left:0;top:-40px;z-index:2;width:0;height:0;pointer-events:none;will-change:transform}
+#cable{position:absolute;left:-3px;top:0;width:6px;height:0;background:repeating-linear-gradient(160deg,#2a2f37 0 4px,#59616c 4px 7px)}
+#rig img{position:absolute;width:var(--load);max-width:none;left:calc(var(--load)*-.5)}
+body:not(.live) #rig{display:none}
+
+.scene{position:relative;height:104svh;overflow:hidden}
+.scene .back,.scene .front{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene .front{z-index:3}
+.scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(10,13,18,.92),rgba(10,13,18,0) 46%)}
+.say{position:absolute;z-index:4;bottom:9svh;width:min(38vw,560px)}
+.left .say{left:6vw}.right .say{right:6vw}
+.say p{margin-top:16px;font-size:1.15em;max-width:30ch;text-wrap:pretty}
+.hero{height:104svh}
+.plate{position:absolute;z-index:1;width:var(--plate);left:50%;transform:translateX(-50%)}
+.plate img{width:100%;height:auto}
+.hero .plate{top:19svh;z-index:2}
+.low{left:50%;transform:translateX(-50%);bottom:8svh;text-align:center;width:min(90vw,620px)}
+.low p{max-width:none;margin-top:6px}.lead{font:700 clamp(30px,3.4vw,52px)/1 BC,sans-serif}
+
+.cabs,.all{position:relative;z-index:4;background:var(--steel);padding:14svh 0 0}
+.cabs h2,.cabs>p,.all h2,.all ul{margin-inline:6vw}
+.cabs>p{max-width:58ch;margin-top:20px;color:var(--soft)}
+.strip{display:flex;gap:18px;overflow-x:auto;padding:44px 6vw 24px;scroll-snap-type:x proximity;scrollbar-color:#3a4554 transparent}
+.strip img{flex:none;width:clamp(210px,20vw,300px);height:auto;border-radius:22px;scroll-snap-align:center;box-shadow:0 0 0 5px #05070a,0 0 0 6px #3a4554}
+.all{padding-bottom:16svh}
+.all ul{list-style:none;padding:0;margin-top:44px;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:30px 18px}
+.all li img{width:100%;height:auto;border-radius:6px}
+.all b{display:block;font:700 24px/1.1 BC,sans-serif;margin-top:10px}.all span{color:var(--soft);font-size:16px}
+
+.finish{position:relative;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(rgba(17,23,32,0) 58%,rgba(17,23,32,.86) 82%),#8A2A0C url(img/ground.webp) center bottom/cover}
+@media (orientation:portrait){.finish{background-image:linear-gradient(rgba(17,23,32,0) 58%,rgba(17,23,32,.86) 80%),url(img/key_tall.webp)}}
+.finish h2{position:absolute;z-index:4;left:0;right:0;bottom:18svh;text-align:center;font-size:clamp(34px,3.4vw,54px)}
+.finish .plate{bottom:26svh}
+#slot{position:absolute;left:6.47%;top:8.76%;width:29.28%;height:31.25%;border:3px dashed rgba(255,255,255,.65);border-radius:6px}
+.done #slot{opacity:0}
+#note{position:absolute;z-index:4;left:0;right:0;bottom:12.5svh;text-align:center;font-size:1.1em}
+#lower{position:absolute;z-index:4;left:50%;bottom:3.5svh;transform:translateX(-50%);min-width:220px;padding:15px 34px 16px;border:0;border-radius:8px;background:var(--gold);color:#111720;font:700 28px/1 BC,sans-serif;cursor:pointer;touch-action:manipulation}
+#lower:hover{background:#ffc646}#lower:active{transform:translateX(-50%) translateY(2px)}#lower:disabled{background:#8d7a4b;cursor:default}
+footer{position:relative;z-index:4;background:var(--steel);border-top:1px solid var(--line);padding:40px 6vw 56px;color:var(--soft)}footer p{max-width:62ch}footer p+p{margin-top:12px}
+
+@media(orientation:portrait){
+ :root{--plate:min(90vw,60svh)}
+ .scene{height:100svh}.say{bottom:9svh;width:auto}.left .say,.right .say{left:6vw;right:6vw}.hero .plate{top:15svh}.low{left:50%;right:auto}
+ .strip img{width:62vw;max-width:300px}.all ul{grid-template-columns:repeat(2,1fr)}
+}
