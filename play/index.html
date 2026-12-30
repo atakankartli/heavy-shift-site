@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>Heavy Shift: drive a machine</title>
+<style>html,body,canvas{margin:0;width:100%;height:100%;display:block;overflow:hidden;background:#111720;touch-action:none;outline:0;-webkit-user-select:none;user-select:none}</style>
+</head>
+<body>
+<canvas id="c" tabindex="0"></canvas>
+<script src="index.js"></script>
+<script>
+// Runs the game inside the page that embeds it. Tells it: load 0..1, ready, done, close, error. Listens for: play, pause.
+const IDS = ['forklift', 'wheel_loader', 'fire_truck', 'sky_crane', 'icebreaker', 'lunar_crane'];
+const ask = new URLSearchParams(location.search).get('m'), first = IDS.includes(ask) ? ask : 'forklift', c = document.getElementById('c');
+const tell = (t, v = {}) => { if (parent !== window) parent.postMessage({t, ...v}, location.origin); };
+let ready = false, want = null;
+window.demoReady = () => { ready = true; if (want) { window.demoPlay(want); want = null; } c.focus(); tell('ready'); };
+window.demoDone = (stars, seconds) => tell('done', {stars, seconds});
+window.demoClose = () => tell('close');
+addEventListener('message', e => {
+  if (e.origin !== location.origin || !e.data) return;
+  if (IDS.includes(e.data.play)) { if (ready) { window.demoPlay(e.data.play); c.focus(); } else want = e.data.play; }
+  if (e.data.pause && ready) window.demoPause();
+});
+if (!Engine.isWebGLAvailable(2)) tell('error');
+else new Engine({canvas: c, executable: 'index', canvasResizePolicy: 2, args: ['--', '--machine', first], onProgress: (n, all) => { if (all) tell('load', {v: n / all}); }}).startGame().catch(() => tell('error'));
+</script>
+</body>
+</html>
