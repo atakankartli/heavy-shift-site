@@ -1,0 +1,13 @@
+# Heavy Rig: Excavator & Crane — Forklift & Machinery Simulator
+
+> Heavy Rig: Excavator & Crane is a free, 100% ad-free offline heavy equipment simulator for iPhone & iPad (iOS). Operate 30 construction machines from their own working cabs across 83 handcrafted jobs, with 6 vehicles playable free in the browser.
+
+- App Store (iPhone / iPad): https://apps.apple.com/app/id6852688328
+- Website & Browser Demo: https://atakankartli.github.io/heavy-shift-site/
+- Support: https://atakankartli.github.io/heavy-shift-site/support.html
+- Privacy Policy: https://atakankartli.github.io/heavy-shift-site/privacy.html
+
+## Highlights
+- 30 playable machines: excavator, tower crane, mobile crane, forklift, bulldozer, wheel loader, farm tractor, snowcat, pole crane, wrecking crane, salvage crane, moon crane, canyon crane, offshore crane, solar crane, magnet crane, arctic crane, dam crane, volcano crane, launch pad crane, cargo helicopter, log loader, scrap magnet, concrete pump, fire truck, boom lift, cargo loader, icebreaker, tunnel borer, lava walker, and rocket crawler.
+- 83 handcrafted jobs with 3-star ratings for precision and speed.
+- 100% free: plays offline, zero ads, no account required, no in-app purchases.
